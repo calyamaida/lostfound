@@ -18,7 +18,8 @@ data class ReportResponse(
     @SerializedName("contact_whatsapp") val contactWhatsapp: String,
     @SerializedName("status") val status: String,
     @SerializedName("created_at") val createdAt: String,
-    @SerializedName("updated_at") val updatedAt: String?
+    @SerializedName("updated_at") val updatedAt: String?,
+    @SerializedName("profiles") val profile: ProfileRelation? = null
 ) {
     fun toReport(): Report = Report(
         id = id,
@@ -35,10 +36,15 @@ data class ReportResponse(
         contactWhatsapp = contactWhatsapp,
         status = status,
         createdAt = createdAt,
-        updatedAt = updatedAt
+        updatedAt = updatedAt,
+        reporterName = profile?.fullName
     )
 }
 
 data class CategoryRelation(
     @SerializedName("name") val name: String
+)
+
+data class ProfileRelation(
+    @SerializedName("full_name") val fullName: String?
 )

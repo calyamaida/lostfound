@@ -63,6 +63,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.lostfound.data.model.Claim
 import com.example.lostfound.data.model.ClaimStatus
+import com.example.lostfound.ui.browse.MainBottomNavigation
 import com.example.lostfound.ui.claim.ClaimsUiState.Companion.TAB_INCOMING
 import com.example.lostfound.ui.claim.ClaimsUiState.Companion.TAB_MY_CLAIMS
 
@@ -83,6 +84,8 @@ private sealed interface PendingAction {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ClaimsScreen(
+    onHomeClick: () -> Unit,
+    onMyReportsClick: () -> Unit,
     onLogout: () -> Unit,
     viewModel: ClaimsViewModel = viewModel()
 ) {
@@ -114,7 +117,15 @@ fun ClaimsScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = SurfaceWhite)
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        bottomBar = {
+            MainBottomNavigation(
+                selectedTab = "claims",
+                onHomeClick = onHomeClick,
+                onReportsClick = onMyReportsClick,
+                onClaimsClick = {}
+            )
+        }
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             PrimaryTabRow(selectedTabIndex = state.selectedTab, containerColor = SurfaceWhite) {

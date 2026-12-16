@@ -694,8 +694,9 @@ private fun EmptyBrowseState() {
     }
 }
 
+/** Bottom navigation bersama, juga dipakai layar Klaim (UC3). */
 @Composable
-private fun MainBottomNavigation(
+internal fun MainBottomNavigation(
     selectedTab: String,
     onHomeClick: () -> Unit,
     onReportsClick: () -> Unit,
@@ -756,80 +757,6 @@ private fun BottomNavigationItem(
             ) { icon() }
         }
         Text(label, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium, color = contentColor)
-    }
-}
-
-/** Placeholder sementara sampai PIC UC3 mengintegrasikan layar Klaim. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun ClaimsPlaceholderScreen(
-    onHomeClick: () -> Unit,
-    onMyReportsClick: () -> Unit
-) {
-    Scaffold(
-        containerColor = PageBackground,
-        topBar = {
-            TopAppBar(
-                title = { Text("Klaim", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = DarkBlue) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = SurfaceWhite)
-            )
-        },
-        bottomBar = {
-            MainBottomNavigation(
-                selectedTab = "claims",
-                onHomeClick = onHomeClick,
-                onReportsClick = onMyReportsClick,
-                onClaimsClick = {}
-            )
-        }
-    ) { padding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Icon(Icons.Outlined.AssignmentTurnedIn, contentDescription = null, tint = PrimaryBlue, modifier = Modifier.size(48.dp))
-            Spacer(Modifier.height(12.dp))
-            Text("Fitur Klaim", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = DarkBlue)
-            Text(
-                "Halaman Klaim akan tersedia setelah integrasi use case 3.",
-                modifier = Modifier.padding(top = 6.dp),
-                fontSize = 14.sp,
-                lineHeight = 20.sp,
-                color = SecondaryText,
-                textAlign = TextAlign.Center
-            )
-        }
-    }
-}
-
-/** Placeholder route agar tombol Ajukan Klaim dari UC2 tidak menuju route yang belum terdaftar. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun ClaimFormPlaceholderScreen(reportId: String, onBack: () -> Unit) {
-    Scaffold(
-        containerColor = PageBackground,
-        topBar = {
-            TopAppBar(
-                title = { Text("Ajukan Klaim", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = DarkBlue) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Outlined.ArrowBack, contentDescription = "Kembali", tint = MainText)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = SurfaceWhite)
-            )
-        }
-    ) { padding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text("Form Klaim", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = DarkBlue)
-            Text("Form UC3 akan diintegrasikan oleh anggota yang menangani fitur klaim.", modifier = Modifier.padding(top = 8.dp), color = SecondaryText, textAlign = TextAlign.Center)
-            Text("Report ID: $reportId", modifier = Modifier.padding(top = 12.dp), fontSize = 11.sp, color = SecondaryText)
-        }
     }
 }
 

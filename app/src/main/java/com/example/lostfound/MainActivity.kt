@@ -15,6 +15,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.rememberCoroutineScope
+import android.content.Intent
+import kotlinx.coroutines.launch
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -27,10 +30,10 @@ import com.example.lostfound.ui.auth.AuthViewModel
 import com.example.lostfound.ui.auth.LoginScreen
 import com.example.lostfound.ui.auth.RegisterScreen
 import com.example.lostfound.ui.browse.BrowseViewModel
-import com.example.lostfound.ui.browse.ClaimFormPlaceholderScreen
-import com.example.lostfound.ui.browse.ClaimsPlaceholderScreen
 import com.example.lostfound.ui.browse.HomeScreen
 import com.example.lostfound.ui.browse.ReportDetailScreen
+import com.example.lostfound.ui.claim.ClaimFormScreen
+import com.example.lostfound.ui.claim.ClaimsScreen
 import com.example.lostfound.ui.report.MyReportsScreen
 import com.example.lostfound.ui.report.ReportFormScreen
 import com.example.lostfound.ui.report.ReportFormViewModel
@@ -47,6 +50,20 @@ class MainActivity : ComponentActivity() {
                 val authViewModel: AuthViewModel = viewModel()
                 val reportViewModel: ReportFormViewModel = viewModel()
                 val browseViewModel: BrowseViewModel = viewModel()
+                val scope = rememberCoroutineScope()
+
+                // Logout: hapus sesi, lalu buka ulang activity agar data akun
+                // sebelumnya yang tersimpan di ViewModel ikut dibuang.
+                val logout: () -> Unit = {
+                    scope.launch {
+                        SessionManager(applicationContext).clearSession()
+                        startActivity(
+                            Intent(this@MainActivity, MainActivity::class.java)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        )
+                        finish()
+                    }
+                }
 
                 var startDestination by remember { mutableStateOf<String?>(null) }
 
@@ -149,20 +166,29 @@ class MainActivity : ComponentActivity() {
                             )
                         }
 
-                        // Placeholder sementara; diganti layar UC3 saat branch UC3 digabung.
+                        // UC3: tab Klaim (Klaim Saya / Klaim Masuk).
                         composable(Routes.CLAIMS) {
-                            ClaimsPlaceholderScreen(
+                            ClaimsScreen(
                                 onHomeClick = { navigateTopLevel(Routes.HOME) },
-                                onMyReportsClick = { navigateTopLevel(Routes.MY_REPORTS) }
+                                onMyReportsClick = { navigateTopLevel(Routes.MY_REPORTS) },
+                                onLogout = logout
                             )
                         }
 
+                        // UC3: Form Klaim, dibuka dari tombol Ajukan Klaim di Detail (UC2).
+                        // reportId dibaca ClaimFormViewModel lewat SavedStateHandle.
                         composable(
                             route = Routes.CLAIM_FORM,
-                            arguments = listOf(navArgument("reportId") { type = NavType.StringType })
-                        ) { entry ->
-                            ClaimFormPlaceholderScreen(
-                                reportId = entry.arguments?.getString("reportId").orEmpty(),
+                            arguments = listOf(navArgument(Routes.ARG_REPORT_ID) { type = NavType.StringType })
+                        ) {
+                            ClaimFormScreen(
+                                onSubmitted = {
+                                    // Klaim terkirim: tutup form, lalu buka tab Klaim agar
+                                    // pengguna langsung melihat klaimnya berstatus Menunggu.
+                                    navController.popBackStack()
+                                    navigateTopLevel(Routes.CLAIMS)
+                                    browseViewModel.refresh()
+                                },
                                 onBack = { navController.popBackStack() }
                             )
                         }

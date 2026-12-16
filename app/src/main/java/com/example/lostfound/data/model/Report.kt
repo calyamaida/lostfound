@@ -18,5 +18,8 @@ data class Report(
     val updatedAt: String?,
     // Null diperbolehkan untuk report lama yang dibuat sebelum fitur peta.
     val latitude: Double? = null,
-    val longitude: Double? = null
+    val longitude: Double? = null,
+    // Diisi pada respons Detail Report dari relasi profiles(full_name).
+    // Default null menjaga kompatibilitas pemanggil Report yang sudah ada.
+    val reporterName: String? = null,
 )

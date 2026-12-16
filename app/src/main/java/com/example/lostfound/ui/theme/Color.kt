@@ -2,10 +2,18 @@ package com.example.lostfound.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val Blue80 = Color(0xFFB7D5F2)
+val Teal80 = Color(0xFF9DD9D1)
+val Accent80 = Color(0xFFD7E7F7)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val Blue40 = Color(0xFF2563A6)
+val Teal40 = Color(0xFF0F766E)
+val Accent40 = Color(0xFF184A7C)
+
+val PageBackground = Color(0xFFF5F7FA)
+val SurfaceWhite = Color(0xFFFFFFFF)
+val MainText = Color(0xFF182230)
+val SecondaryText = Color(0xFF64748B)
+val Outline = Color(0xFFD8E0EA)
+val SuccessGreen = Color(0xFF15803D)
+val ErrorRed = Color(0xFFB91C1C)

@@ -4,10 +4,6 @@ import com.example.lostfound.data.model.Claim
 import com.example.lostfound.data.model.ClaimTarget
 import com.google.gson.annotations.SerializedName
 
-/** Relasi ke public.profiles, hasil embed `profiles(full_name)`. */
-data class ProfileRelation(
-    @SerializedName("full_name") val fullName: String?
-)
 
 /**
  * Report yang ikut terbawa di respons klaim lewat embed

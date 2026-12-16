@@ -16,7 +16,6 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -147,7 +146,8 @@ fun AppNavGraph(startDestination: String) {
             composable(Routes.HOME) {
                 HomeScreen(
                     onOpenDetail = { reportId -> navController.navigate(Routes.detail(reportId)) },
-                    onLogout = onLogout
+                    onMyReportsClick = { navController.navigate(Routes.MY_REPORTS) },
+                    onClaimsClick = { navController.navigate(Routes.CLAIMS) }
                 )
             }
 
@@ -156,14 +156,9 @@ fun AppNavGraph(startDestination: String) {
                 arguments = listOf(navArgument(Routes.ARG_REPORT_ID) { type = NavType.StringType })
             ) { entry ->
                 val reportId = entry.arguments?.getString(Routes.ARG_REPORT_ID).orEmpty()
-                val claimSent by entry.savedStateHandle
-                    .getStateFlow(Routes.KEY_CLAIM_SENT, false)
-                    .collectAsState()
 
                 ReportDetailScreen(
                     reportId = reportId,
-                    claimSent = claimSent,
-                    onClaimSentShown = { entry.savedStateHandle[Routes.KEY_CLAIM_SENT] = false },
                     onClaim = { navController.navigate(Routes.claimForm(reportId)) },
                     onBack = { navController.popBackStack() }
                 )

@@ -1,0 +1,27 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Android Studio
+.idea/
+*.iml
+captures/
+
+# Local configuration
+local.properties
+
+# Sensitive files
+secrets.properties
+*.jks
+*.keystore
+
+# Kotlin
+.kotlin/
+
+# Native build
+.externalNativeBuild/
+.cxx/
+
+# Logs
+*.log

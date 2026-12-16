@@ -15,5 +15,8 @@ data class Report(
     val contactWhatsapp: String,
     val status: String,
     val createdAt: String,
-    val updatedAt: String?
+    val updatedAt: String?,
+    // Null diperbolehkan untuk report lama yang dibuat sebelum fitur peta.
+    val latitude: Double? = null,
+    val longitude: Double? = null
 )

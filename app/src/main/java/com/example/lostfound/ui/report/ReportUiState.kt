@@ -4,14 +4,10 @@ import android.graphics.Bitmap
 import com.example.lostfound.data.model.Category
 import com.example.lostfound.data.model.Report
 
+/** Satu state untuk Form Report dan Laporan Saya. */
 data class ReportUiState(
-    val categories: List<Category> = emptyList(),
-    val isLoadingCategories: Boolean = false,
-    val categoryError: String? = null,
-
     val reports: List<Report> = emptyList(),
-    val isLoadingReports: Boolean = false,
-    val reportError: String? = null,
+    val categories: List<Category> = emptyList(),
 
     val type: String = "LOST",
     val itemName: String = "",
@@ -19,6 +15,8 @@ data class ReportUiState(
     val description: String = "",
     val characteristics: String = "",
     val location: String = "",
+    val latitude: Double? = null,
+    val longitude: Double? = null,
     val eventDate: String = "",
     val contactWhatsapp: String = "",
 
@@ -26,7 +24,11 @@ data class ReportUiState(
     val photoBitmap: Bitmap? = null,
     val photoLabel: String? = null,
 
+    val isLoadingReports: Boolean = false,
+    val isLoadingCategories: Boolean = false,
     val isSubmitting: Boolean = false,
+    val reportError: String? = null,
+    val categoryError: String? = null,
     val formError: String? = null,
     val fieldErrors: Map<String, String> = emptyMap(),
     val successMessage: String? = null,

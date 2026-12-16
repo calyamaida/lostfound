@@ -12,5 +12,7 @@ data class CreateReportRequest(
     @SerializedName("location") val location: String,
     @SerializedName("event_date") val eventDate: String,
     @SerializedName("photo_url") val photoUrl: String?,
-    @SerializedName("contact_whatsapp") val contactWhatsapp: String
+    @SerializedName("contact_whatsapp") val contactWhatsapp: String,
+    val latitude: Double,
+    val longitude: Double
 )

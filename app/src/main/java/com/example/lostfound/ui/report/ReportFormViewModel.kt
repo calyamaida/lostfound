@@ -3,7 +3,6 @@ package com.example.lostfound.ui.report
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.lostfound.core.SessionManager
@@ -78,7 +77,21 @@ class ReportFormViewModel(application: Application) : AndroidViewModel(applicati
     fun setCategory(value: Int) = _uiState.update { it.copy(categoryId = value, fieldErrors = it.fieldErrors - "categoryId") }
     fun setDescription(value: String) = _uiState.update { it.copy(description = value) }
     fun setCharacteristics(value: String) = _uiState.update { it.copy(characteristics = value) }
-    fun setLocation(value: String) = _uiState.update { it.copy(location = value, fieldErrors = it.fieldErrors - "location") }
+    fun setLocation(value: String) = _uiState.update {
+        it.copy(location = value, fieldErrors = it.fieldErrors - "location")
+    }
+
+    fun setCoordinates(latitude: Double, longitude: Double) = _uiState.update {
+        it.copy(
+            latitude = latitude,
+            longitude = longitude,
+            fieldErrors = it.fieldErrors - "coordinates"
+        )
+    }
+
+    fun clearCoordinates() = _uiState.update {
+        it.copy(latitude = null, longitude = null)
+    }
     fun setEventDate(value: String) = _uiState.update { it.copy(eventDate = value, fieldErrors = it.fieldErrors - "eventDate") }
     fun setContactWhatsapp(value: String) = _uiState.update { it.copy(contactWhatsapp = value, fieldErrors = it.fieldErrors - "contactWhatsapp") }
 
@@ -87,7 +100,7 @@ class ReportFormViewModel(application: Application) : AndroidViewModel(applicati
             try {
                 val bitmap = withContext(Dispatchers.IO) {
                     val resolver = getApplication<Application>().contentResolver
-                    val bytes = resolver.openInputStream(Uri.parse(uriString))
+                    val bytes = resolver.openInputStream(android.net.Uri.parse(uriString))
                         ?.use { it.readBytes() }
                         ?: throw IllegalStateException("Foto tidak dapat dibaca.")
                     val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
@@ -136,8 +149,10 @@ class ReportFormViewModel(application: Application) : AndroidViewModel(applicati
             description = current.description.trim().ifBlank { null },
             characteristics = current.characteristics.trim().ifBlank { null },
             location = current.location.trim(),
+            latitude = current.latitude!!,
+            longitude = current.longitude!!,
             eventDate = current.eventDate,
-            photoUrl = null,
+            photoUrl = null, // Diisi repository setelah foto berhasil di-upload.
             contactWhatsapp = current.contactWhatsapp.trim()
         )
 
@@ -157,6 +172,8 @@ class ReportFormViewModel(application: Application) : AndroidViewModel(applicati
                             description = "",
                             characteristics = "",
                             location = "",
+                            latitude = null,
+                            longitude = null,
                             eventDate = "",
                             contactWhatsapp = "",
                             photoBytes = null,
@@ -166,6 +183,7 @@ class ReportFormViewModel(application: Application) : AndroidViewModel(applicati
                             fieldErrors = emptyMap()
                         )
                     }
+                    // Ambil ulang dari server agar data list persis seperti respons database.
                     loadMyReports()
                 }
                 .onFailure { error ->
@@ -190,6 +208,9 @@ class ReportFormViewModel(application: Application) : AndroidViewModel(applicati
         if (state.itemName.isBlank()) errors["itemName"] = "Nama barang wajib diisi."
         if (state.categoryId == null) errors["categoryId"] = "Pilih kategori barang."
         if (state.location.isBlank()) errors["location"] = "Lokasi wajib diisi."
+        if (state.latitude == null || state.longitude == null) {
+            errors["coordinates"] = "Pilih titik lokasi barang pada peta."
+        }
         if (state.eventDate.isBlank()) errors["eventDate"] = "Tanggal kejadian wajib diisi."
         if (state.contactWhatsapp.isBlank()) errors["contactWhatsapp"] = "Nomor WhatsApp wajib diisi."
         return errors

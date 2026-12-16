@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -110,6 +111,7 @@ fun ReportFormScreen(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     var categoryMenuExpanded by remember { mutableStateOf(false) }
+    var locationPickerOpen by remember { mutableStateOf(false) }
 
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
@@ -381,19 +383,77 @@ fun ReportFormScreen(
                 )
             }
 
-            // Lokasi Kejadian
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // Lokasi Kejadian: deskripsi teks tetap disimpan, titik koordinat dipilih lewat peta.
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 RequiredLabel("Lokasi Kejadian", required = true)
                 ReportTextInput(
                     value = state.location,
                     onValueChange = viewModel::setLocation,
                     placeholder = "Contoh: Gedung F, Lantai 2, Ruang F2.3",
                     leadingIcon = {
-                        Icon(Icons.Outlined.LocationOn, contentDescription = null, tint = SecondaryText, modifier = Modifier.size(20.dp))
+                        Icon(
+                            Icons.Outlined.LocationOn,
+                            contentDescription = null,
+                            tint = SecondaryText,
+                            modifier = Modifier.size(20.dp)
+                        )
                     },
                     isError = state.fieldErrors.containsKey("location")
                 )
                 FieldError(state.fieldErrors["location"])
+
+                OutlinedButton(
+                    onClick = { locationPickerOpen = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = PrimaryBlue)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.LocationOn,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.size(8.dp))
+                    Text(
+                        if (state.latitude != null && state.longitude != null) {
+                            "Ubah Titik di Peta"
+                        } else {
+                            "Tentukan Titik di Peta"
+                        }
+                    )
+                }
+
+                if (state.latitude != null && state.longitude != null) {
+                    Text(
+                        text = String.format(
+                            Locale.US,
+                            "Titik dipilih: %.6f, %.6f",
+                            state.latitude,
+                            state.longitude
+                        ),
+                        color = Teal,
+                        fontSize = 12.sp
+                    )
+                } else {
+                    Text(
+                        text = "Pilih titik pada peta sebagai lokasi kejadian barang.",
+                        color = SecondaryText,
+                        fontSize = 12.sp
+                    )
+                }
+                FieldError(state.fieldErrors["coordinates"])
+            }
+
+            if (locationPickerOpen) {
+                LocationPickerDialog(
+                    initialLatitude = state.latitude,
+                    initialLongitude = state.longitude,
+                    onDismiss = { locationPickerOpen = false },
+                    onConfirm = { latitude, longitude ->
+                        viewModel.setCoordinates(latitude, longitude)
+                        locationPickerOpen = false
+                    }
+                )
             }
 
             // Tanggal Kejadian

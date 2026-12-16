@@ -68,6 +68,12 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.8.7")
     implementation(libs.play.services.games.v2)
 
+    // MapLibre Native dengan renderer OpenGL
+    implementation("org.maplibre.gl:android-sdk-opengl:13.5.5")
+
+    // Lifecycle untuk MapView di Jetpack Compose
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+
     testImplementation(libs.junit)
 
     androidTestImplementation(platform(libs.androidx.compose.bom))

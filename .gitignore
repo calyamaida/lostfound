@@ -25,3 +25,5 @@ secrets.properties
 
 # Logs
 *.log
+
+.DS_Store

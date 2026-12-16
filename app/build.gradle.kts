@@ -49,8 +49,9 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 
-    // OkHttp
+    // OkHttp + logging (menampilkan JSON request/respons di Logcat, tag "okhttp")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation(libs.okhttp.logging.interceptor)
 
     // DataStore
     implementation("androidx.datastore:datastore-preferences:1.1.1")
@@ -66,16 +67,7 @@ dependencies {
 
     // Navigation Compose
     implementation("androidx.navigation:navigation-compose:2.8.7")
-    implementation(libs.play.services.games.v2)
 
-    testImplementation(libs.junit)
-
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
-    debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

@@ -13,4 +13,8 @@ object RemoteRetrofitClient {
     val supabaseApi: SupabaseApi by lazy {
         com.example.lostfound.core.RetrofitClient.retrofit.create(SupabaseApi::class.java)
     }
+
+    val claimApi: ClaimApi by lazy {
+        com.example.lostfound.core.RetrofitClient.retrofit.create(ClaimApi::class.java)
+    }
 }

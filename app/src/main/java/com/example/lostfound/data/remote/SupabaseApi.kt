@@ -21,4 +21,16 @@ interface SupabaseApi {
         @Header("Content-Type") contentType: String,
         @Body image: RequestBody
     ): Response<ResponseBody>
+
+    // POST /storage/v1/object/claim-proofs/{user_id}/{uuid}.jpg (foto bukti UC3)
+    @POST("storage/v1/object/claim-proofs/{userId}/{fileName}")
+    @Headers("x-upsert: false")
+    suspend fun uploadClaimProof(
+        @Path("userId") userId: String,
+        @Path("fileName") fileName: String,
+        @Header("apikey") apiKey: String,
+        @Header("Authorization") authorization: String,
+        @Header("Content-Type") contentType: String,
+        @Body image: RequestBody
+    ): Response<ResponseBody>
 }
